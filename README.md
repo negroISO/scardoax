@@ -44,7 +44,7 @@ python3 port.py build visionos "$HOME/Games/scardoax" "$HOME/keys/prod.keys" \
   --bundle-id org.example.scardoax
 ```
 
-Open the generated `xcode-xros/DmIOS.xcodeproj` path printed by the builder. Choose the visionOS device destination and sign through Xcode with your own team for installation. Metal 4 guest replay requires a physical headset.
+Open the generated `xcode-xros/DmIOS.xcodeproj` path printed by the builder. Choose the visionOS device destination and sign through Xcode with your own team for installation. Metal 4 guest replay requires a physical headset. The published recipe compiled all 384 shaders for the Mac and visionOS and built the unsigned visionOS Release target.
 
 ## Project dependencies
 
