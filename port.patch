@@ -2135,7 +2135,7 @@ index ac660965..2bec5946 100644
  
              if (vacUsage.UsesViewportMask && gpuAccessor.QueryHostSupportsViewportMask())
 diff --git a/scripts/build_ipa_from_nsp.py b/scripts/build_ipa_from_nsp.py
-index c2128bc..be944f8 100755
+index c2128bc..058d0f5 100755
 --- a/scripts/build_ipa_from_nsp.py
 +++ b/scripts/build_ipa_from_nsp.py
 @@ -1609,6 +1609,15 @@ def capture_glslc(repo, dirs, pkg_ver, patched, work, env, logs, g):
@@ -2163,6 +2163,18 @@ index c2128bc..be944f8 100755
              capture = Path(env.get(setting) or r.parent / folder)
              inputs += [('stat', capture) if provisional else ('files', sorted(capture.glob(pattern)))]   # its files, not where it is: the same build reached through a moved folder or a link keeps its split
      if env.get('DM_NRO_DIR'): inputs += [('files', sorted(Path(env['DM_NRO_DIR']).glob('*.nro')))]   # NROs captured from a boot (capture_nro)
+@@ -3256,8 +3265,9 @@ def cli(argv):   # returns the exit code: 0 done, 1 error, 130 interrupted
+     # (game.py by_title) then found that profile and took it for a registered one: ASTRAL CHAIN's second run skipped every provisional step and stopped with no dmsh_chain.h
+     environ = dict(os.environ)
+     try:
+-        main(parse_args(argv))
+-        if NSP_FOLDER:   # a developer's work folder, which a player's NSP folder does not have (tree_tar.py)
++        args = parse_args(argv)
++        main(args)
++        if NSP_FOLDER and not args.work_dir:   # an isolated build leaves other work folders alone
+             for w in NSP_FOLDER.glob('*-work'):
+                 if re.fullmatch(r'[0-9A-Fa-f]{16}-work', w.name): tree_tar.pack_quiet(w, say)
+     except (BuildError, nso.Error, pack_nup.Error) as e:   # a damaged module, read in this process (the survey, the heap and region checks), or a NUP's version it cannot pack (no RomFS, read for the disk check before extraction) stops the build the same way
 diff --git a/dm/ios/project-visionos.yml b/dm/ios/project-visionos.yml
 new file mode 100644
 index 00000000..55964db6
