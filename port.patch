@@ -2135,10 +2135,26 @@ index ac660965..2bec5946 100644
  
              if (vacUsage.UsesViewportMask && gpuAccessor.QueryHostSupportsViewportMask())
 diff --git a/scripts/build_ipa_from_nsp.py b/scripts/build_ipa_from_nsp.py
-index c2128bc2..4c9e800d 100755
+index c2128bc..be944f8 100755
 --- a/scripts/build_ipa_from_nsp.py
 +++ b/scripts/build_ipa_from_nsp.py
-@@ -2158,7 +2158,7 @@ def split_shaders(py, repo, roms, mains, pkg, env, logs, g, provisional=False, o
+@@ -1609,6 +1609,15 @@ def capture_glslc(repo, dirs, pkg_ver, patched, work, env, logs, g):
+     The source/import heuristic can also detect a compiler used only on cache misses. With no output captured in a surviving boot, return the submitted shader keys for
+     verification against the offline split (check_glslc_coverage). Known capture files remain required. This proves coverage of the observed boot only, not later gameplay"""
+     want = glslc_wanted(g)
++    override = env.get('DM_GLSLC_CAPTURE')
++    if override:
++        cap = Path(override)
++        got = glslc_done(cap)
++        if not got or not want <= got:
++            raise BuildError(f'{cap}: GLSLC capture is empty or incomplete ({len(want - got)} required files missing)')
++        PROG.stage('GLSLC capture')
++        PROG.end(f'{len(got):,} supplied shaders')
++        return
+     todo = [v for v, d in dirs.items() if not (glslc_done(d / 'glslc_capture') >= want if want else glslc_done(d / 'glslc_capture'))]
+     PROG.stage('GLSLC capture')
+     if not todo:
+@@ -2158,7 +2167,7 @@ def split_shaders(py, repo, roms, mains, pkg, env, logs, g, provisional=False, o
      inputs = [('files', python_tool_files(repo, 'dm/gfx/tools/shader_split.py', ('dm/gfx/tools', 'dm/tools', 'dm/games'))), bool(provisional), 'split-v2']
      for r, m in zip(roms, mains):
          inputs += [('files', [m] + [m.parent / n for n in g.modules_in(m.parent) if n != 'main']), ('stat' if provisional else 'tree', r)]
