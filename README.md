@@ -7,11 +7,24 @@ Source and build scripts for running DEAD OR ALIVE Xtreme 3 Scarlet for Nintendo
 The tested input is Switch update **1.0.6**, package `v393216`. Supported build targets are iOS, macOS, and native visionOS.
 
 - The 384-entry guest shader set covers Niki Beach volleyball and was checked for missing guest programs. The geometry translator now preserves the viewport index written by Scarlet’s geometry shaders. This build recipe includes the optional vertex-pulling variants that were missing in the tested iPhone IPA. A startup speedup still needs a device comparison.
-- On the iPhone, 60 Hz and 120 Hz presentation requests both selected a power-saving 30 Hz display link during 30 FPS volleyball. The two opening-serve runs each had 0 uneven intervals out of 900 and on-screen p99 of 33.33 ms. The court and camera matched, with different opposing teams.
 - The native visionOS launcher also supports a resizable game window and standard Bluetooth gamepad input. On visionOS, **Gameplay stereo (experimental)** in the launcher and gear menu creates two eye images from Scarlet’s reverse-Z depth. A captured volleyball scene produced distinct 1080p eye images, and the simulator passed 720p and 1080p presentation. The signed build installed on a physical headset. Live headset gameplay verification is pending. **Immersive theater** is a separate world-anchored presentation using one shared game image.
 
 The 384-shader recipe needs two sets of captures recorded locally from update 1.0.6. Set `DM_NVN_CAPTURE` to the directory containing paired `.ctl` and `.code` files and `DM_GLSLC_CAPTURE` to the directory containing the 77 required `.glslc` files. The builder also recognizes the conventional `nvn_capture` and `glslc_capture` folders beside `RomFS.img` in the extracted version. The automatic startup capture only reaches early shaders. To collect the rest, use a provisional Mac build and play the scenes you need with `DM_NVN_SHDUMP` and `DM_GLSLC_CAPTURE` pointing to separate local output directories. See [the upstream build notes](https://github.com/seedds/nxnative/blob/7f50222003e4270e3655d4f798e85744d390edf0/docs/development.md).
 
+
+## Frame-time evidence
+
+Wired iPhone comparison at the Niki Beach opening serve with handheld graphics. The camera and court matched, and the opposing teams varied. Both requests settled into display-link mode 3, the runtime’s automatic 30 Hz pacing mode. These samples show stable pacing at the game’s 30 FPS target. The optional shader packaging change still needs a measured startup comparison.
+
+| Run | Average FPS | Frame time p99 | On-screen p99 | Uneven intervals |
+| --- | ---: | ---: | ---: | ---: |
+| 120 Hz request | 30.00 | 36.28 ms | 33.33 ms | 0 / 900 |
+| 60 Hz request | 30.00 | 36.93 ms | 33.33 ms | 0 / 900 |
+| 60 Hz repeat | 30.00 | 36.66 ms | 33.33 ms | 0 / 900 |
+
+Frame time measures the game frame interval. On-screen time measures how long a presented frame stayed visible. P99 is the 99th percentile. Uneven intervals differ from the target cadence by more than 1 ms. `NA` marks a missing observation in the TSV.
+
+[Sampled frame timings](benchmarks/frame-timing.tsv) · [Runtime log excerpts](benchmarks/runtime-excerpts.txt)
 
 ## Build
 

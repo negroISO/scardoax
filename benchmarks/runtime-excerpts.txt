@@ -1,0 +1,19 @@
+Selected runtime log lines from the benchmark captures. Trailing device telemetry was omitted.
+
+120 Hz request | sampled frames 2640–3539
+[dm] [nvn-mtl] present pacing mode 0 → 2 (frame 1)
+[dm] [nvn-mtl] present pacing mode 2 → 3 (frame 32)
+[dm] [nvn] on-screen up to frame 3000: 300 frames, dropped 0 (discarded 0), p99 33.33 ms
+[dm] [nvn] on-screen up to frame 3300: 300 frames, dropped 0 (discarded 0), p99 33.33 ms
+
+60 Hz request | sampled frames 2940–3839
+[dm] [nvn-mtl] present pacing mode 0 → 1 (frame 1)
+[dm] [nvn-mtl] present pacing mode 1 → 3 (frame 31)
+[dm] [nvn] on-screen up to frame 3300: 300 frames, dropped 0 (discarded 0), p99 33.33 ms
+[dm] [nvn] on-screen up to frame 3600: 300 frames, dropped 0 (discarded 0), p99 33.33 ms
+
+60 Hz repeat | sampled frames 2340–3239
+[dm] [nvn-mtl] present pacing mode 0 → 1 (frame 1)
+[dm] [nvn-mtl] present pacing mode 1 → 3 (frame 32)
+[dm] [nvn] on-screen up to frame 2700: 300 frames, dropped 0 (discarded 0), p99 33.33 ms
+[dm] [nvn] on-screen up to frame 3000: 300 frames, dropped 0 (discarded 0), p99 33.33 ms
